@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Capawesome Google Auth</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (!authService.currentUser) {
+  <ion-button expand="block" (click)="login()">
+    <ion-icon slot="start" name="logo-google"></ion-icon>
+    Sign in with Google
+  </ion-button>
+  } @else {
+  <ion-card>
+    <ion-card-header>
+      <ion-avatar>
+        <img
+          [src]="authService.currentUser.imageUrl"
+          referrerpolicy="no-referrer"
+          alt="User Profile"
+        />
+        <!-- onerror="this.src='assets/default-avatar.png'" -->
+        <!-- referrerpolicy="no-referrer" forces the browser/webview to drop the origin headers, bypassing Google's hotlinking protection. -->
+      </ion-avatar>
+      <ion-card-title>{{ authService.currentUser.displayName }}</ion-card-title>
+      <ion-card-subtitle>{{ authService.currentUser.email }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>User ID:</strong> {{ authService.currentUser.userId }}</p>
+      <p>
+        <strong>ID Token (JWT):</strong>
+        {{ authService.currentUser.idToken.substring(0, 20) }}...
+      </p>
+      <p>
+        <strong>Access Token:</strong> {{ authService.currentUser.accessToken ?
+        'Retrieved' : 'N/A' }}
+      </p>
+      <p>
+        <strong>Server Auth Code:</strong> {{
+        authService.currentUser.serverAuthCode ? 'Retrieved' : 'N/A' }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" color="danger" (click)="logout()">
+    Sign Out
+  </ion-button>
+  }
+</ion-content>
